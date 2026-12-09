@@ -9,17 +9,28 @@ plugins {
 val VERSION_NAME: String by project
 
 android {
-    compileSdk = 33
+    namespace = "com.segment.analytics.kotlin.destinations.appsflyer"
+    compileSdk = 35
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
-        multiDexEnabled = true
-        minSdk = 16
-        targetSdk = 33
+        minSdk = 21
 
-        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("proguard-consumer-rules.pro")
 
         buildConfigField("String", "VERSION_NAME", "\"$VERSION_NAME\"")
+    }
+
+    testOptions {
+        targetSdk = 35
+        unitTests {
+            isIncludeAndroidResources = true
+            isReturnDefaultValues = true
+        }
     }
 
     buildTypes {
@@ -38,48 +49,18 @@ android {
 }
 
 dependencies {
-    implementation("com.segment.analytics.kotlin:android:1.22.0")
-    implementation("androidx.multidex:multidex:2.0.1")
+    implementation("com.segment.analytics.kotlin:android:1.27.0")
+    implementation("com.appsflyer:af-android-sdk:7.1.0")
+    implementation("com.android.installreferrer:installreferrer:2.2")
 
-    implementation("androidx.core:core-ktx:1.8.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-
-    implementation("androidx.lifecycle:lifecycle-process:2.4.1")
-    implementation("androidx.lifecycle:lifecycle-common-java8:2.4.1")
-}
-
-// Partner Dependencies
-dependencies {
-    implementation("com.appsflyer:af-android-sdk:6.17.5")
-    implementation ("com.android.installreferrer:installreferrer:2.2")
-}
-
-// Test Dependencies
-dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:5.14.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4")
-
-    testImplementation("io.mockk:mockk:1.12.4")
-    testImplementation(platform("org.junit:junit-bom:5.7.2"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-
-    // Add Roboelectric dependencies.
-    testImplementation("org.robolectric:robolectric:4.7.3")
-    testImplementation("androidx.test:core:1.5.0")
-
-    // Add JUnit4 legacy dependencies.
-    testImplementation("junit:junit:4.13.2")
-    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.8.2")
-
-    // For JSON Object testing
-    testImplementation("org.json:json:20200518")
-    testImplementation("org.skyscreamer:jsonassert:1.5.0")
 }
 
 tasks.withType<Test> {
-    useJUnitPlatform()
     jvmArgs = listOf(
         "--add-opens", "java.base/java.lang=ALL-UNNAMED",
         "--add-opens", "java.base/java.util=ALL-UNNAMED"
@@ -87,11 +68,6 @@ tasks.withType<Test> {
     testLogging {
         events("passed", "skipped", "failed")
     }
-
-    // Ensure tests use Java 17
-    javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    })
 }
 
 // required for mvn-publish

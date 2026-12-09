@@ -1,3 +1,3 @@
 rootProject.name = "analytics-kotlin-appsflyer"
-include(":lib")
+include(":lib", ":example")
 includeBuild("publishing-plugins")
