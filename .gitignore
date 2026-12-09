@@ -7,3 +7,11 @@ build
 .idea
 
 lib/build
+example/build
+
+# Local configuration and secrets (keep the .env.example templates)
+local.properties
+.env
+**/.env
+!.env.example
+!**/.env.example
