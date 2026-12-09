@@ -6,17 +6,16 @@ version = getVersionName()
 
 plugins {
     // Apply the org.jetbrains.kotlin.jvm Plugin to add support for Kotlin.
-    id("org.jetbrains.kotlin.jvm") version "1.8.0"
+    id("org.jetbrains.kotlin.jvm") version "2.0.21"
 
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
-    id("io.github.gradle-nexus.publish-plugin") version "1.1.0"
+    id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
 }
 
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    }
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 buildscript {
@@ -27,14 +26,20 @@ buildscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0")
-        classpath("org.jetbrains.kotlin:kotlin-serialization:1.8.0")
-        classpath("com.android.tools.build:gradle:7.0.4")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21")
+        classpath("org.jetbrains.kotlin:kotlin-serialization:2.0.21")
+        classpath("com.android.tools.build:gradle:8.9.1")
     }
 }
 
 allprojects {
     repositories {
+        maven {
+            url = uri("https://art.af-sdk.io/android/maven/")
+            content {
+                includeGroupByRegex("com\\.appsflyer.*")
+            }
+        }
         mavenCentral()
         google()
         gradlePluginPortal()
